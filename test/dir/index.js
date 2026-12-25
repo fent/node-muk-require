@@ -1,5 +1,5 @@
 const muk = require('../..');
-const assert = require('node:assert');
+const assert = require('node:assert/strict');
 
 module.exports = (dir, filename) => {
   let original;

@@ -1,4 +1,4 @@
-import assert from 'node:assert';
+import assert from 'node:assert/strict';
 import type Module from 'node:module';
 import path from 'node:path';
 import muk from '../src';
@@ -35,7 +35,7 @@ const testMockDependency = (dir: string, filename: string) => {
 
   it('Correctly requires non-mocked dependency', (done) => {
     muk<MockFunction>(dir, deps)(
-      'assert',
+      'node:assert/strict',
       (err: Error | null, result: Module) => {
         assert.ifError(err);
         assert.equal(
